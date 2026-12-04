@@ -8,8 +8,6 @@
  *
  * Does not contain any state except what is strictly necessary for blocking
  * a thread on a condition variable. 
- * 
- * 
  */
 struct event_t {
 	pthread_cond_t	condition;
@@ -34,7 +32,7 @@ int event_await(struct event_t *event,
 /*
  * event_post - wakes all threads blocking on an event object.
  * @event: the event object to post to.
- * @signal a function which may modify the event state, while its lock is
+ * @signal: a function which may modify the event state, while its lock is
  * acquired.
  * @arg: pointer to user data, which will be passed to the predicate function.
  *
@@ -49,7 +47,7 @@ int event_post(struct event_t *event,
 /*
  * event_signal - wakes all threads blocking on an event object.
  * @event: the event object to post to.
- * @signal a function which may modify the event state, while its lock is
+ * @signal: a function which may modify the event state, while its lock is
  * acquired.
  * @arg: pointer to user data, which will be passed to the predicate function.
  *
